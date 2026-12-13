@@ -1,1 +1,228 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRISETU - Indian Agriculture Platform</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f8f1;
+  color: #183b24;
+}
+
+header {
+  background: #176b36;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: #218443;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #00000012;
+}
+
+.card h2 {
+  color: #176b36;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #176b36;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱 AGRISETU</h1>
+  <p id="tagline">Connecting Farmers. Growing India.</p>
+  <button onclick="changeLanguage()">ಕನ್ನಡ / English</button>
+</header>
+
+<nav>
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('farmer')">Farmer</button>
+  <button onclick="showSection('buyer')">Buyer</button>
+  <button onclick="showSection('market')">Marketplace</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="card">
+  <h2 id="welcome">Welcome to AGRISETU</h2>
+  <p id="intro">
+    A digital platform connecting Indian farmers,
+    agricultural buyers and businesses.
+  </p>
+  <h3>Our Services</h3>
+  <p>🌾 Farmer Registration</p>
+  <p>🛒 Buyer Registration</p>
+  <p>🌱 Agricultural Marketplace</p>
+  <p>📈 Agricultural Information</p>
+</section>
+
+<section id="farmer" class="card" hidden>
+  <h2>👨‍🌾 Farmer Registration</h2>
+
+  <form onsubmit="register(event, 'Farmer')">
+    <label>Full Name</label>
+    <input name="name" required placeholder="Enter your name">
+
+    <label>Mobile Number</label>
+    <input name="mobile" type="tel"
+    pattern="[0-9]{10}" required
+    placeholder="10-digit mobile number">
+
+    <label>Village</label>
+    <input name="village" required placeholder="Enter village">
+
+    <label>District</label>
+    <input name="district" required placeholder="Enter district">
+
+    <label>Main Crop</label>
+    <input name="crop" required placeholder="Arecanut, Coconut, etc.">
+
+    <button type="submit">Register as Farmer</button>
+  </form>
+</section>
+
+<section id="buyer" class="card" hidden>
+  <h2>🛒 Buyer Registration</h2>
+
+  <form onsubmit="register(event, 'Buyer')">
+    <label>Business Name</label>
+    <input name="name" required placeholder="Business name">
+
+    <label>Mobile Number</label>
+    <input name="mobile" type="tel"
+    pattern="[0-9]{10}" required
+    placeholder="10-digit mobile number">
+
+    <label>Location</label>
+    <input name="location" required placeholder="Enter location">
+
+    <label>Products Required</label>
+    <input name="products" required placeholder="Arecanut, Coconut, etc.">
+
+    <button type="submit">Register as Buyer</button>
+  </form>
+</section>
+
+<section id="market" class="card" hidden>
+  <h2>🌾 Agriculture Marketplace</h2>
+  <p>Coming soon!</p>
+  <p>Our goal is to connect farmers directly with buyers.</p>
+</section>
+
+</div>
+
+<footer>
+  <p>© 2026 AGRISETU</p>
+  <p>One Platform. Every Farmer. Better Opportunities.</p>
+</footer>
+
+<script>
+let kannada = false;
+
+function showSection(section) {
+  document.querySelectorAll('.container section')
+    .forEach(item => item.hidden = true);
+
+  document.getElementById(section).hidden = false;
+}
+
+function register(event, type) {
+  event.preventDefault();
+
+  const form = event.target;
+  const data = Object.fromEntries(new FormData(form));
+
+  const key = 'agrisetu_' + type.toLowerCase();
+  const existing = JSON.parse(localStorage.getItem(key) || '[]');
+
+  existing.push({
+    ...data,
+    registeredAt: new Date().toISOString()
+  });
+
+  localStorage.setItem(key, JSON.stringify(existing));
+
+  alert(type + ' registration successful!');
+
+  form.reset();
+}
+
+function changeLanguage() {
+  kannada = !kannada;
+
+  document.getElementById('tagline').innerText =
+    kannada ? 'ರೈತರ ಸಂಪರ್ಕ. ಭಾರತದ ಅಭಿವೃದ್ಧಿ.' :
+    'Connecting Farmers. Growing India.';
+
+  document.getElementById('welcome').innerText =
+    kannada ? 'AGRISETU ಗೆ ಸ್ವಾಗತ' :
+    'Welcome to AGRISETU';
+
+  document.getElementById('intro').innerText =
+    kannada ?
+    'ಭಾರತದ ರೈತರು, ಕೃಷಿ ಖರೀದಿದಾರರು ಮತ್ತು ವ್ಯಾಪಾರಿಗಳನ್ನು ಸಂಪರ್ಕಿಸುವ ಡಿಜಿಟಲ್ ವೇದಿಕೆ.' :
+    'A digital platform connecting Indian farmers, agricultural buyers and businesses.';
+}
+</script>
+
+</body>
+</html>
